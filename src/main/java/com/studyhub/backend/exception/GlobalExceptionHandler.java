@@ -1,6 +1,5 @@
 package com.studyhub.backend.exception;
 
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -15,7 +14,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({BadRequestException.class})
     public ResponseEntity<ErrorObject> handleBadRequest(RuntimeException ex, WebRequest request) {
         ErrorObject errorObject = new ErrorObject();
-
         errorObject
                 .setStatusCode(HttpStatus.BAD_REQUEST.value())
                 .setMessage(ex.getMessage())
@@ -23,15 +21,33 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorObject, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler({ResourceNotFoundException.class})
+    public ResponseEntity<ErrorObject> handleNotFound(RuntimeException ex, WebRequest request) {
+        ErrorObject errorObject = new ErrorObject();
+        errorObject
+                .setStatusCode(HttpStatus.NOT_FOUND.value())
+                .setMessage(ex.getMessage())
+                .setTimestamp(LocalDateTime.now());
+        return new ResponseEntity<>(errorObject, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler({ForbiddenException.class})
+    public ResponseEntity<ErrorObject> handleForbidden(RuntimeException ex, WebRequest request) {
+        ErrorObject errorObject = new ErrorObject();
+        errorObject
+                .setStatusCode(HttpStatus.FORBIDDEN.value())
+                .setMessage(ex.getMessage())
+                .setTimestamp(LocalDateTime.now());
+        return new ResponseEntity<>(errorObject, HttpStatus.FORBIDDEN);
+    }
+
     @ExceptionHandler({InternalServerErrorException.class})
     public ResponseEntity<ErrorObject> handleInternalServerError(RuntimeException ex, WebRequest request) {
         ErrorObject errorObject = new ErrorObject();
-
         errorObject
                 .setStatusCode(HttpStatus.INTERNAL_SERVER_ERROR.value())
                 .setMessage(ex.getMessage())
                 .setTimestamp(LocalDateTime.now());
         return new ResponseEntity<>(errorObject, HttpStatus.INTERNAL_SERVER_ERROR);
     }
-
 }
