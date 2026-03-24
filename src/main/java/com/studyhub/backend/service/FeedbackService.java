@@ -17,12 +17,16 @@ import java.util.UUID;
 @Service
 @Transactional
 public class FeedbackService {
+
     private final FeedbackRepository feedbackRepository;
     private final UserRepository userRepository;
+    private final EmailService emailService;
 
-    public FeedbackService(FeedbackRepository feedbackRepository, UserRepository userRepository) {
+    public FeedbackService(FeedbackRepository feedbackRepository, UserRepository userRepository,
+                           EmailService emailService) {
         this.feedbackRepository = feedbackRepository;
         this.userRepository = userRepository;
+        this.emailService = emailService;
     }
 
     public FeedbackResponseDto createFeedback(CreateFeedbackDto dto, UUID userId) {
@@ -37,6 +41,10 @@ public class FeedbackService {
                 .setUser(user);
 
         feedback = feedbackRepository.save(feedback);
+
+        // Send confirmation email
+        emailService.sendFeedbackReceivedEmail(user.getEmail(), user.getUsername());
+
         return toResponseDto(feedback);
     }
 

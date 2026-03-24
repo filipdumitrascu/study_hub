@@ -26,17 +26,21 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 public class TaskService {
+
     private final TaskRepository taskRepository;
     private final SubjectRepository subjectRepository;
     private final UserRepository userRepository;
     private final TagRepository tagRepository;
+    private final EmailService emailService;
 
     public TaskService(TaskRepository taskRepository, SubjectRepository subjectRepository,
-                       UserRepository userRepository, TagRepository tagRepository) {
+                       UserRepository userRepository, TagRepository tagRepository,
+                       EmailService emailService) {
         this.taskRepository = taskRepository;
         this.subjectRepository = subjectRepository;
         this.userRepository = userRepository;
         this.tagRepository = tagRepository;
+        this.emailService = emailService;
     }
 
     public Page<TaskResponseDto> getTasksForUser(UUID userId, UUID subjectId, String search, Pageable pageable) {
@@ -84,6 +88,8 @@ public class TaskService {
         Task task = taskRepository.findByIdAndUserId(taskId, userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
 
+        boolean wasCompleted = task.isCompleted();
+
         if (dto.getTitle() != null) {
             task.setTitle(dto.getTitle());
         }
@@ -104,6 +110,18 @@ public class TaskService {
         }
 
         task = taskRepository.save(task);
+
+        // Send email when task is marked as completed
+        if (!wasCompleted && task.isCompleted()) {
+            User user = task.getUser();
+            emailService.sendTaskCompletedEmail(
+                    user.getEmail(),
+                    user.getUsername(),
+                    task.getTitle(),
+                    task.getSubject().getName()
+            );
+        }
+
         return toResponseDto(task);
     }
 

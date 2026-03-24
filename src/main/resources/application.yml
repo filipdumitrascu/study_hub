@@ -22,6 +22,17 @@ spring:
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: 1ac7520327995b
+    password: db0202693d87c2
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
 vars:
   security:
@@ -38,6 +49,3 @@ admin:
   username: admin
   email: admin@admin.com
   password: admin
-
-
-
