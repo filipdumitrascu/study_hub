@@ -1,3 +1,7 @@
 .gitignore
-target/*
-src/main/resources/application.yml
+
+backend/target/*
+backend/src/main/resources/application.yml
+
+frontend/node_modules
+fronted/.env
