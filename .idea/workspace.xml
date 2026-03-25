@@ -4,92 +4,44 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="97b00d67-8909-4365-bea6-c67c9e1f4790" name="Changes" comment="Some comments">
-      <change afterPath="$PROJECT_DIR$/backend/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/infrastructure/apis/api.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/infrastructure/apis/types.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.jar" beforeDir="false" afterPath="$PROJECT_DIR$/backend/.mvn/wrapper/maven-wrapper.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/backend/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mvnw" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mvnw.cmd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/AuthServerApplication.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/config/ApplicationInitializer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/config/AsyncConfig.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/config/OpenApiConfig.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/config/security/CorsFilterConfiguration.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/config/security/CustomUserDetailsService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/config/security/JwtAuthEntryPoint.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/config/security/JwtAuthenticationFilter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/config/security/JwtGenerator.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/config/security/SecurityConfiguration.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/controller/AuthController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/controller/FeedbackController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/controller/RoleController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/controller/SecuredRestController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/controller/SubjectController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/controller/TagController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/controller/TaskController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/controller/UserProfileController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/entity/Feedback.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/entity/Role.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/entity/Subject.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/entity/Tag.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/entity/Task.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/entity/User.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/entity/UserProfile.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/exception/BadRequestException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/exception/ErrorObject.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/exception/ForbiddenException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/exception/GlobalExceptionHandler.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/exception/InternalServerErrorException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/exception/ResourceNotFoundException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/repository/FeedbackRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/repository/RoleRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/repository/SubjectRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/repository/TagRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/repository/TaskRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/repository/UserProfileRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/repository/UserRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/AuthService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/EmailService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/FeedbackService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/RoleService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/SubjectService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/TagService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/TaskService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/UserProfileService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/CreateFeedbackDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/CreateSubjectDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/CreateTaskDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/FeedbackResponseDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/LoginDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/LoginResponseDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/RegisterDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/SubjectResponseDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/TagDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/TaskResponseDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/UpdateSubjectDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/UpdateTaskDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/UpdateUserProfileDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/studyhub/backend/service/dto/UserProfileDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/migration/V1__INIT.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/migration/V2__STUDYHUB_SCHEMA.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/studyhub/backend/AuthServerApplicationTests.java" beforeDir="false" />
+    <list default="true" id="97b00d67-8909-4365-bea6-c67c9e1f4790" name="Changes" comment="Refactor files">
+      <change afterPath="$PROJECT_DIR$/backend/.dockerignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/.dockerignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/public/logo.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/presentation/components/forms/Register/RegisterForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/presentation/pages/FeedbackPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/presentation/pages/ProfilePage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/presentation/pages/RegisterPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/presentation/pages/SubjectsPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/presentation/pages/TasksPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/CorsFilterConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/CorsFilterConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/nginx/nginx.conf" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/nginx/nginx.conf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/application/models/ErrorResponse.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/application/state-slices/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/application/state-slices/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/application/state-slices/test-form/index.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/application/state-slices/test-form/testFormSlice.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/application/state-slices/test-form/testFormSlice.types.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/infrastructure/apis/api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/infrastructure/apis/api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/infrastructure/hooks/useInterceptor.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/infrastructure/utils/typeUtils.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/assets/lang/en/globals.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/presentation/assets/lang/en/globals.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/assets/lang/ro/globals.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/presentation/assets/lang/ro/globals.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/components/forms/Login/LoginForm.controller.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/components/forms/Login/LoginForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/presentation/components/forms/Login/LoginForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/components/forms/Login/LoginForm.types.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/components/ui/ToastNotifier/ToastNotifier.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/presentation/components/ui/ToastNotifier/ToastNotifier.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/layouts/Navbar/Navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/presentation/layouts/Navbar/Navbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/pages/HomePage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/presentation/pages/HomePage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/pages/LoginPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/presentation/pages/LoginPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/routes.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,6 +52,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
+        <option value="Dockerfile" />
       </list>
     </option>
   </component>
@@ -215,7 +168,7 @@
       <updated>1774110764901</updated>
       <workItem from="1774110767032" duration="3367000" />
       <workItem from="1774360022022" duration="7231000" />
-      <workItem from="1774421132023" duration="10921000" />
+      <workItem from="1774421132023" duration="18937000" />
     </task>
     <task id="LOCAL-00001" summary="Entities">
       <option name="closed" value="true" />
@@ -257,7 +210,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774436163004</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Moved in new dir">
+      <option name="closed" value="true" />
+      <created>1774460767373</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1774460767373</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Refactor files">
+      <option name="closed" value="true" />
+      <created>1774460878493</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1774460878494</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -272,6 +241,9 @@
     <MESSAGE value="CRUD: Task" />
     <MESSAGE value="Mail notification" />
     <MESSAGE value="Some comments" />
-    <option name="LAST_COMMIT_MESSAGE" value="Some comments" />
+    <MESSAGE value="Moved in new dir" />
+    <MESSAGE value="Added frontend skel" />
+    <MESSAGE value="Refactor files" />
+    <option name="LAST_COMMIT_MESSAGE" value="Refactor files" />
   </component>
 </project>

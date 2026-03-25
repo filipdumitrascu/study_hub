@@ -1,87 +1,86 @@
-import {
-    Button,
-    CircularProgress,
-    FormControl,
-    FormHelperText,
-    FormLabel,
-    Stack,
-    OutlinedInput
-} from "@mui/material";
+import { Button, CircularProgress, FormControl, FormHelperText, FormLabel, Stack, OutlinedInput } from "@mui/material";
 import { FormattedMessage, useIntl } from "react-intl";
-import { useLoginFormController } from "./LoginForm.controller";
 import { ContentCard } from "@presentation/components/ui/ContentCard";
-import { isEmpty, isUndefined } from "lodash";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+import { isUndefined, isEmpty } from "lodash";
+import { useCallback, useState } from "react";
+import { useAppDispatch } from "@application/store";
+import { setToken } from "@application/state-slices";
+import { useAppRouter } from "@infrastructure/hooks/useAppRouter";
+import { api } from "@infrastructure/apis/api";
+import { LoginResponse } from "@infrastructure/apis/types";
+import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
+import { AppRoute } from "routes";
 
-/**
- * Here we declare the login form component.
- */
+interface LoginFormModel {
+    email: string;
+    password: string;
+}
+
 export const LoginForm = () => {
     const { formatMessage } = useIntl();
-    const { state, actions, computed } = useLoginFormController(); // Use the controller.
+    const dispatch = useAppDispatch();
+    const { redirectToHome } = useAppRouter();
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    return <form className="min-w-[400px]" onSubmit={actions.handleSubmit(actions.submit)}> {/* Wrap your form into a form tag and use the handle submit callback to validate the form and call the data submission. */}
-        <Stack spacing={4} style={{ width: "100%" }}>
-            <ContentCard title={formatMessage({ id: "globals.login" })}>
-                <div className="grid grid-cols-2 gap-y-5 gap-x-5">
-                    <div className="col-span-2">
-                        <FormControl 
-                            fullWidth
-                            error={!isUndefined(state.errors.email)}
-                        > {/* Wrap the input into a form control and use the errors to show the input invalid if needed. */}
-                            <FormLabel required>
-                                <FormattedMessage id="globals.email" />
-                            </FormLabel> {/* Add a form label to indicate what the input means. */}
-                            <OutlinedInput
-                                {...actions.register("email")} // Bind the form variable to the UI input.
-                                placeholder={formatMessage(
-                                    { id: "globals.placeholders.textInput" },
-                                    {
-                                        fieldName: formatMessage({
-                                            id: "globals.email",
-                                        }),
-                                    })}
-                                autoComplete="username"
-                            /> {/* Add a input like a textbox shown here. */}
-                            <FormHelperText
-                                hidden={isUndefined(state.errors.email)}
-                            >
-                                {state.errors.email?.message}
-                            </FormHelperText> {/* Add a helper text that is shown then the input has a invalid value. */}
-                        </FormControl>
+    const schema = yup.object().shape({
+        email: yup.string().required(formatMessage({ id: "globals.validations.requiredField" }, { fieldName: formatMessage({ id: "globals.email" }) })).email(),
+        password: yup.string().required(formatMessage({ id: "globals.validations.requiredField" }, { fieldName: formatMessage({ id: "globals.password" }) })),
+    });
+
+    const { register, handleSubmit, formState: { errors } } = useForm<LoginFormModel>({
+        defaultValues: { email: "", password: "" },
+        resolver: yupResolver(schema),
+    });
+
+    const submit = useCallback(async (data: LoginFormModel) => {
+        setIsSubmitting(true);
+        try {
+            const result = await api.post<LoginResponse>("/api/v1/auth/login", data);
+            dispatch(setToken(result.access_token));
+            toast.success(formatMessage({ id: "notifications.messages.authenticationSuccess" }));
+            redirectToHome();
+        } catch (e: any) {
+            toast.error(e.message || "Login failed");
+        } finally {
+            setIsSubmitting(false);
+        }
+    }, [dispatch, redirectToHome, formatMessage]);
+
+    return (
+        <form className="min-w-[400px]" onSubmit={handleSubmit(submit)}>
+            <Stack spacing={4} style={{ width: "100%" }}>
+                <ContentCard title={formatMessage({ id: "globals.login" })}>
+                    <div className="grid grid-cols-2 gap-y-5 gap-x-5">
+                        <div className="col-span-2">
+                            <FormControl fullWidth error={!isUndefined(errors.email)}>
+                                <FormLabel required><FormattedMessage id="globals.email" /></FormLabel>
+                                <OutlinedInput {...register("email")} placeholder={formatMessage({ id: "globals.placeholders.textInput" }, { fieldName: formatMessage({ id: "globals.email" }) })} autoComplete="username" />
+                                <FormHelperText hidden={isUndefined(errors.email)}>{errors.email?.message}</FormHelperText>
+                            </FormControl>
+                        </div>
+                        <div className="col-span-2">
+                            <FormControl fullWidth error={!isUndefined(errors.password)}>
+                                <FormLabel required><FormattedMessage id="globals.password" /></FormLabel>
+                                <OutlinedInput type="password" {...register("password")} placeholder={formatMessage({ id: "globals.placeholders.textInput" }, { fieldName: formatMessage({ id: "globals.password" }) })} autoComplete="current-password" />
+                                <FormHelperText hidden={isUndefined(errors.password)}>{errors.password?.message}</FormHelperText>
+                            </FormControl>
+                        </div>
+                        <div className="col-span-2 flex justify-between items-center">
+                            <Link to={AppRoute.Register} className="text-blue-600 hover:underline">
+                                {formatMessage({ id: "globals.register" })}
+                            </Link>
+                            <Button type="submit" variant="contained" disabled={!isEmpty(errors) || isSubmitting}>
+                                {!isSubmitting && <FormattedMessage id="globals.submit" />}
+                                {isSubmitting && <CircularProgress size={24} />}
+                            </Button>
+                        </div>
                     </div>
-                    <div className="col-span-2">
-                        <FormControl
-                            fullWidth
-                            error={!isUndefined(state.errors.password)}
-                        >
-                            <FormLabel required>
-                                <FormattedMessage id="globals.password" />
-                            </FormLabel>
-                            <OutlinedInput
-                                type="password"
-                                {...actions.register("password")}
-                                placeholder={formatMessage(
-                                    { id: "globals.placeholders.textInput" },
-                                    {
-                                        fieldName: formatMessage({
-                                            id: "globals.password",
-                                        }),
-                                    })}
-                                autoComplete="current-password"
-                            />
-                            <FormHelperText
-                                hidden={isUndefined(state.errors.password)}
-                            >
-                                {state.errors.password?.message}
-                            </FormHelperText>
-                        </FormControl>
-                    </div>
-                    <Button className="-col-end-1 col-span-1"  type="submit" disabled={!isEmpty(state.errors) || computed.isSubmitting}> {/* Add a button with type submit to call the submission callback if the button is a descended of the form element. */}
-                        {!computed.isSubmitting && <FormattedMessage id="globals.submit" />}
-                        {computed.isSubmitting && <CircularProgress />}
-                    </Button>
-                </div>
-            </ContentCard>
-        </Stack>
-    </form>
+                </ContentCard>
+            </Stack>
+        </form>
+    );
 };

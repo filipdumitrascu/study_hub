@@ -29,7 +29,12 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
         return undefined as T;
     }
 
-    return response.json();
+    const contentType = response.headers.get("content-type");
+    if (contentType && contentType.includes("application/json")) {
+        return response.json();
+    }
+
+    return await response.text() as T;
 }
 
 export const api = {
