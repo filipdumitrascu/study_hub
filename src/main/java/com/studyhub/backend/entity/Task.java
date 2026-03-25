@@ -21,7 +21,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "task", schema = "project")
 public class Task {
-
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id")

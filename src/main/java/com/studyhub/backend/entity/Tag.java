@@ -31,7 +31,6 @@ public class Tag {
     private List<Task> tasks = new ArrayList<>();
 
     // Getters and Setters
-
     public UUID getId() {
         return id;
     }

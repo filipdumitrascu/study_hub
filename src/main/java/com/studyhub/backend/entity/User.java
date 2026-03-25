@@ -20,7 +20,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "users", schema = "project")
 public class User {
-
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id")
@@ -41,7 +40,7 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "role_id", referencedColumnName = "id"))
     private List<Role> roles;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private UserProfile profile;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
@@ -50,8 +49,7 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "subject_id", referencedColumnName = "id"))
     private List<Subject> subjects = new ArrayList<>();
 
-    // --- Getters and Setters (fluent style) ---
-
+    // Getters and Setters
     public UUID getId() {
         return id;
     }

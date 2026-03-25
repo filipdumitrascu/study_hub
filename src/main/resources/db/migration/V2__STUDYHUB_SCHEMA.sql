@@ -31,7 +31,7 @@ CREATE TABLE user_subject (
       FOREIGN KEY (subject_id) REFERENCES project.subject (id) ON DELETE CASCADE
 );
 
--- Task
+-- Task (one to many with subject)
 CREATE TABLE task (
     id uuid,
     title text NOT NULL,

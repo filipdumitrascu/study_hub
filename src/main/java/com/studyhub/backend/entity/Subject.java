@@ -19,7 +19,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "subject", schema = "project")
 public class Subject {
-
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id")
@@ -43,8 +42,7 @@ public class Subject {
     @OneToMany(mappedBy = "subject", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Task> tasks = new ArrayList<>();
 
-    // --- Getters and Setters (fluent style) ---
-
+    // Getters and Setters
     public UUID getId() {
         return id;
     }
