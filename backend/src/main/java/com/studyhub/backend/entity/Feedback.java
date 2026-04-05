@@ -40,7 +40,7 @@ public class Feedback {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    // Getters and Setters
+    // Getters and Setters (with fluent style)
     public UUID getId() {
         return id;
     }

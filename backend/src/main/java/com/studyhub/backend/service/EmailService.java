@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class EmailService {
-
     private static final Logger logger = LoggerFactory.getLogger(EmailService.class);
 
     private final JavaMailSender mailSender;

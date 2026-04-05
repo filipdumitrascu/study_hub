@@ -26,7 +26,6 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 public class TaskService {
-
     private final TaskRepository taskRepository;
     private final SubjectRepository subjectRepository;
     private final UserRepository userRepository;

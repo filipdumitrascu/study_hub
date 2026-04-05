@@ -4,8 +4,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+// Response DTO = what backend sends
 public class TaskResponseDto {
-
     private UUID id;
     private String title;
     private String description;

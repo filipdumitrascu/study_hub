@@ -49,14 +49,14 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "subject_id", referencedColumnName = "id"))
     private List<Subject> subjects = new ArrayList<>();
 
-    // Getters and Setters
+    // Getters and Setters (fluent style for chaining)
     public UUID getId() {
         return id;
     }
 
     public User setId(UUID id) {
         this.id = id;
-        return this;
+        return this;  // fluent style
     }
 
     public String getUsername() {

@@ -13,7 +13,7 @@ import java.util.UUID;
 
 @Repository
 public interface SubjectRepository extends JpaRepository<Subject, UUID> {
-
+    // JPQL, explicit query. Pageable = page format
     @Query("SELECT s FROM Subject s JOIN s.users u WHERE u.id = :userId")
     Page<Subject> findByUserId(@Param("userId") UUID userId, Pageable pageable);
 

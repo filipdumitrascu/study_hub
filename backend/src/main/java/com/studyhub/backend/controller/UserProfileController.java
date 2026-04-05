@@ -21,7 +21,6 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/profile")
 public class UserProfileController implements SecuredRestController {
-
     private final UserProfileService userProfileService;
     private final UserRepository userRepository;
 

@@ -13,6 +13,7 @@ import java.util.UUID;
 
 @Repository
 public interface TaskRepository extends JpaRepository<Task, UUID> {
+    // JPQL
     @Query("SELECT t FROM Task t WHERE t.user.id = :userId AND t.subject.id = :subjectId")
     Page<Task> findByUserIdAndSubjectId(@Param("userId") UUID userId, @Param("subjectId") UUID subjectId, Pageable pageable);
 

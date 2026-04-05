@@ -4,8 +4,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+// Request DTO = what backend receives
 public class CreateTaskDto {
-
     private String title;
     private String description;
     private LocalDateTime deadline;

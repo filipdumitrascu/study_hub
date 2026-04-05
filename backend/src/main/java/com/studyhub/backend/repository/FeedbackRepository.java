@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @Repository
 public interface FeedbackRepository extends JpaRepository<Feedback, UUID> {
-
+    // JPQL
     @Query("SELECT f FROM Feedback f WHERE f.user.id = :userId")
     Page<Feedback> findByUserId(@Param("userId") UUID userId, Pageable pageable);
 }

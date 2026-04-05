@@ -12,7 +12,6 @@ import jakarta.persistence.Table;
 @Table(name = "roles", schema = "project")
 @SequenceGenerator(name = "roles_seq", sequenceName = "project.roles_seq", allocationSize = 1)
 public class Role {
-
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "roles_seq")
     @Column(name = "id")

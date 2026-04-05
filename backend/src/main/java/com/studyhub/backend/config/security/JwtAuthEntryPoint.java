@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
+// Handler when a non authentificated request access an unprotected endpoint
 @Component
 public class JwtAuthEntryPoint implements AuthenticationEntryPoint {
 

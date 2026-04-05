@@ -26,7 +26,6 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/feedback")
 public class FeedbackController implements SecuredRestController {
-
     private final FeedbackService feedbackService;
     private final UserRepository userRepository;
 

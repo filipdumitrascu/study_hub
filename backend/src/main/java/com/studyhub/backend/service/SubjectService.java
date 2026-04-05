@@ -18,7 +18,6 @@ import java.util.UUID;
 @Service
 @Transactional
 public class SubjectService {
-
     private final SubjectRepository subjectRepository;
     private final UserRepository userRepository;
 

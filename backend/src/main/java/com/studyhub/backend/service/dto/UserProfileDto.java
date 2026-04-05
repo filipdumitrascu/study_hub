@@ -2,6 +2,7 @@ package com.studyhub.backend.service.dto;
 
 import java.util.UUID;
 
+// Response DTO = what backend sends
 public class UserProfileDto {
     private UUID id;
     private String bio;

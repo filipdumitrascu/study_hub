@@ -1,5 +1,6 @@
 package com.studyhub.backend.service.dto;
 
+// Request DTO = what backend receives
 public class UpdateUserProfileDto {
     private String bio;
     private String avatarUrl;

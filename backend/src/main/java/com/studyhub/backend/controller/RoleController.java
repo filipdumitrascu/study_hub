@@ -14,11 +14,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-
 @RestController
 @RequestMapping("/api/v1/role")
 public class RoleController implements SecuredRestController{
-
     private static final Logger logger = LoggerFactory.getLogger(RoleController.class);
 
     @Autowired

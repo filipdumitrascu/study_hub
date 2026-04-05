@@ -30,7 +30,6 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/subjects")
 public class SubjectController implements SecuredRestController {
-
     private final SubjectService subjectService;
     private final UserRepository userRepository;
 

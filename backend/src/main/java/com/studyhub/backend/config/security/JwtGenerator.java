@@ -13,9 +13,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// Generates and validates JWT tokens
 @Component
 public class JwtGenerator {
-
     @Value("${token.secret}")
     private String JWT_SECRET;
     @Value("${token.ttl}")

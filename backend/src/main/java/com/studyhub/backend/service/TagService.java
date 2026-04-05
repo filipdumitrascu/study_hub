@@ -14,7 +14,6 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 public class TagService {
-
     private final TagRepository tagRepository;
 
     public TagService(TagRepository tagRepository) {

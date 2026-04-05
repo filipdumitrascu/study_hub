@@ -30,7 +30,7 @@ public class Tag {
     @ManyToMany(mappedBy = "tags", fetch = FetchType.LAZY)
     private List<Task> tasks = new ArrayList<>();
 
-    // Getters and Setters
+    // Getters and Setters (with fluent style)
     public UUID getId() {
         return id;
     }

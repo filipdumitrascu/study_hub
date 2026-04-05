@@ -58,7 +58,7 @@ public class Task {
             inverseJoinColumns = @JoinColumn(name = "tag_id", referencedColumnName = "id"))
     private List<Tag> tags = new ArrayList<>();
 
-    // Getters and Setters
+    // Getters and Setters (with fluent style)
     public UUID getId() {
         return id;
     }

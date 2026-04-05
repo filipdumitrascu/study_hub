@@ -42,7 +42,7 @@ public class Subject {
     @OneToMany(mappedBy = "subject", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Task> tasks = new ArrayList<>();
 
-    // Getters and Setters
+    // Getters and Setters (with fluent style)
     public UUID getId() {
         return id;
     }

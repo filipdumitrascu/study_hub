@@ -2,6 +2,7 @@ package com.studyhub.backend.service.dto;
 
 import org.springframework.stereotype.Component;
 
+// Request DTO = what backend receives
 @Component
 public class LoginDto {
     private String email;

@@ -11,7 +11,7 @@ import java.util.UUID;
 
 @Repository
 public interface UserProfileRepository extends JpaRepository<UserProfile, UUID> {
-
+    // JPQL
     @Query("SELECT p FROM UserProfile p WHERE p.user.id = :userId")
     Optional<UserProfile> findByUserId(@Param("userId") UUID userId);
 }

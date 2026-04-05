@@ -88,7 +88,7 @@ export const RegisterForm = () => {
                         </div>
                         <div className="col-span-2 flex justify-between items-center">
                             <Link to={AppRoute.Login} className="text-blue-600 hover:underline">
-                                Already have an account? Login
+                                <FormattedMessage id="globals.accountAlready" />
                             </Link>
                             <Button type="submit" variant="contained" disabled={!isEmpty(errors) || isSubmitting}>
                                 {!isSubmitting && <FormattedMessage id="globals.register" />}

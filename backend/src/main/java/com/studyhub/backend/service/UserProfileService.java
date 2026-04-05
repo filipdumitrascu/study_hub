@@ -59,12 +59,15 @@ public class UserProfileService {
         if (dto.getBio() != null) {
             profile.setBio(dto.getBio());
         }
+
         if (dto.getAvatarUrl() != null) {
             profile.setAvatarUrl(dto.getAvatarUrl());
         }
+
         if (dto.getUniversity() != null) {
             profile.setUniversity(dto.getUniversity());
         }
+
         if (dto.getYear() != null) {
             profile.setYear(dto.getYear());
         }

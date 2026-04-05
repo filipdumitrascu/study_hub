@@ -4,9 +4,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+// Response DTO = what backend sends
 @Component
 public class LoginResponseDto {
-
     @JsonProperty("access_token")
     private String token;
     @JsonProperty("token_type")

@@ -19,7 +19,6 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/tags")
 public class TagController implements SecuredRestController {
-
     private final TagService tagService;
 
     public TagController(TagService tagService) {

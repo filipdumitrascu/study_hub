@@ -25,7 +25,6 @@ import java.util.Optional;
 @Service
 @Transactional
 public class AuthService {
-
     @Autowired
     private PasswordEncoder passwordEncoder;
     @Autowired
@@ -38,9 +37,7 @@ public class AuthService {
     @Autowired
     private JwtGenerator jwtGenerator;
 
-
     public void register(RegisterDto registerDto) {
-
         if(userRepository.existsUserByEmail(registerDto.getEmail())) {
             throw new BadRequestException("Email is already used");
         }

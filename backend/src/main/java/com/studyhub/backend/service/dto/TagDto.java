@@ -2,6 +2,7 @@ package com.studyhub.backend.service.dto;
 
 import java.util.UUID;
 
+// Request DTO = what backend receives
 public class TagDto {
     private UUID id;
     private String name;

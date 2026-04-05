@@ -3,6 +3,7 @@ package com.studyhub.backend.service.dto;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+// Response DTO = what backend sends
 public class SubjectResponseDto {
     private UUID id;
     private String name;

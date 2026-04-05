@@ -1,5 +1,6 @@
 package com.studyhub.backend.service.dto;
 
+// Request DTO = what backend receives
 public class UpdateSubjectDto {
     private String name;
     private String description;

@@ -14,8 +14,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+// HTTP filter per request
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
-
     @Autowired
     private JwtGenerator tokenGenerator;
     @Autowired

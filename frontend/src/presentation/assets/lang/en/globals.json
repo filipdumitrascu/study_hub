@@ -47,5 +47,6 @@
     "globals.placeholders.textInput": "Enter {fieldName}",
     "globals.placeholders.select": "Select {fieldName}",
     "globals.validations.requiredField": "{fieldName} is required",
-    "globals.homeDescription": "StudyHub is a platform for organizing your studies. Track your subjects, manage tasks, and monitor your progress."
+    "globals.homeDescription": "StudyHub is a platform for organizing your studies. Track your subjects, manage tasks, and monitor your progress.",
+    "globals.accountAlready": "Already have an account? Login"
 }

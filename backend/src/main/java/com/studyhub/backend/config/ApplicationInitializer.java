@@ -13,9 +13,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+// Creates the admin
 @Component
 public class ApplicationInitializer implements CommandLineRunner {
-
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
@@ -52,6 +52,5 @@ public class ApplicationInitializer implements CommandLineRunner {
                     .setRoles(roleList);
             userRepository.save(initAdmin);
         }
-
     }
 }

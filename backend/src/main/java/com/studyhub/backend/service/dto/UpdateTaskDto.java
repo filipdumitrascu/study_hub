@@ -3,8 +3,8 @@ package com.studyhub.backend.service.dto;
 import java.time.LocalDateTime;
 import java.util.List;
 
+// Request DTO = what backend receives
 public class UpdateTaskDto {
-
     private String title;
     private String description;
     private LocalDateTime deadline;

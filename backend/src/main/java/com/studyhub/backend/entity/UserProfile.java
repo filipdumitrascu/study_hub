@@ -36,7 +36,7 @@ public class UserProfile {
     @JoinColumn(name = "user_id", referencedColumnName = "id", nullable = false, unique = true)
     private User user;
 
-    // Getters and Setters
+    // Getters and Setters (with fluent style)
     public UUID getId() {
         return id;
     }

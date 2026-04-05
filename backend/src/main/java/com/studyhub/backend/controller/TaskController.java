@@ -30,7 +30,6 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/tasks")
 public class TaskController implements SecuredRestController {
-
     private final TaskService taskService;
     private final UserRepository userRepository;
 

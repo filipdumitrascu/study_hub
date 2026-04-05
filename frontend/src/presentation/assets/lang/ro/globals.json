@@ -47,5 +47,6 @@
     "globals.placeholders.textInput": "Introdu {fieldName}",
     "globals.placeholders.select": "Selecteaza {fieldName}",
     "globals.validations.requiredField": "{fieldName} este obligatoriu",
-    "globals.homeDescription": "StudyHub este o platforma pentru organizarea studiului. Urmareste materiile, gestioneaza taskurile si monitorizeaza progresul."
+    "globals.homeDescription": "StudyHub este o platforma pentru organizarea studiului. Urmareste materiile, gestioneaza taskurile si monitorizeaza progresul.",
+    "globals.accountAlready": "Deja ai cont? Logheaza-te"
 }

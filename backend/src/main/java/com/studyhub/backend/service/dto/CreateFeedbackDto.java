@@ -3,6 +3,7 @@ package com.studyhub.backend.service.dto;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+// Request DTO = what backend receives
 public class CreateFeedbackDto {
     private int rating;
     private String category;
