@@ -17,33 +17,99 @@ public class TaskResponseDto {
     private String subjectName;
     private List<TagDto> tags;
 
-    public UUID getId() { return id; }
-    public TaskResponseDto setId(UUID id) { this.id = id; return this; }
+    public TaskResponseDto() {
+    }
 
-    public String getTitle() { return title; }
-    public TaskResponseDto setTitle(String title) { this.title = title; return this; }
+    public TaskResponseDto(UUID id, String title, String description, LocalDateTime deadline, boolean completed, int priority, LocalDateTime createdAt, UUID subjectId, String subjectName, List<TagDto> tags) {
+        this.id = id;
+        this.title = title;
+        this.description = description;
+        this.deadline = deadline;
+        this.completed = completed;
+        this.priority = priority;
+        this.createdAt = createdAt;
+        this.subjectId = subjectId;
+        this.subjectName = subjectName;
+        this.tags = tags;
+    }
 
-    public String getDescription() { return description; }
-    public TaskResponseDto setDescription(String description) { this.description = description; return this; }
+    public UUID getId() {
+        return id;
+    }
 
-    public LocalDateTime getDeadline() { return deadline; }
-    public TaskResponseDto setDeadline(LocalDateTime deadline) { this.deadline = deadline; return this; }
+    public void setId(UUID id) {
+        this.id = id;
+    }
 
-    public boolean isCompleted() { return completed; }
-    public TaskResponseDto setCompleted(boolean completed) { this.completed = completed; return this; }
+    public String getTitle() {
+        return title;
+    }
 
-    public int getPriority() { return priority; }
-    public TaskResponseDto setPriority(int priority) { this.priority = priority; return this; }
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public TaskResponseDto setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; return this; }
+    public String getDescription() {
+        return description;
+    }
 
-    public UUID getSubjectId() { return subjectId; }
-    public TaskResponseDto setSubjectId(UUID subjectId) { this.subjectId = subjectId; return this; }
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    public String getSubjectName() { return subjectName; }
-    public TaskResponseDto setSubjectName(String subjectName) { this.subjectName = subjectName; return this; }
+    public LocalDateTime getDeadline() {
+        return deadline;
+    }
 
-    public List<TagDto> getTags() { return tags; }
-    public TaskResponseDto setTags(List<TagDto> tags) { this.tags = tags; return this; }
+    public void setDeadline(LocalDateTime deadline) {
+        this.deadline = deadline;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
+    }
+
+    public int getPriority() {
+        return priority;
+    }
+
+    public void setPriority(int priority) {
+        this.priority = priority;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public UUID getSubjectId() {
+        return subjectId;
+    }
+
+    public void setSubjectId(UUID subjectId) {
+        this.subjectId = subjectId;
+    }
+
+    public String getSubjectName() {
+        return subjectName;
+    }
+
+    public void setSubjectName(String subjectName) {
+        this.subjectName = subjectName;
+    }
+
+    public List<TagDto> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<TagDto> tags) {
+        this.tags = tags;
+    }
 }

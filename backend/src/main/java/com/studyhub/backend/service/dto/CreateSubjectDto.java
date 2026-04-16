@@ -6,30 +6,36 @@ public class CreateSubjectDto {
     private String description;
     private Integer semester;
 
+    public CreateSubjectDto() {
+    }
+
+    public CreateSubjectDto(String name, String description, Integer semester) {
+        this.name = name;
+        this.description = description;
+        this.semester = semester;
+    }
+
     public String getName() {
         return name;
     }
 
-    public CreateSubjectDto setName(String name) {
+    public void setName(String name) {
         this.name = name;
-        return this;
     }
 
     public String getDescription() {
         return description;
     }
 
-    public CreateSubjectDto setDescription(String description) {
+    public void setDescription(String description) {
         this.description = description;
-        return this;
     }
 
     public Integer getSemester() {
         return semester;
     }
 
-    public CreateSubjectDto setSemester(Integer semester) {
+    public void setSemester(Integer semester) {
         this.semester = semester;
-        return this;
     }
 }

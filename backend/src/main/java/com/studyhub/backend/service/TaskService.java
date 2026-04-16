@@ -13,6 +13,7 @@ import com.studyhub.backend.service.dto.CreateTaskDto;
 import com.studyhub.backend.service.dto.TagDto;
 import com.studyhub.backend.service.dto.TaskResponseDto;
 import com.studyhub.backend.service.dto.UpdateTaskDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -21,26 +22,24 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional
 public class TaskService {
-    private final TaskRepository taskRepository;
-    private final SubjectRepository subjectRepository;
-    private final UserRepository userRepository;
-    private final TagRepository tagRepository;
-    private final EmailService emailService;
+    @Autowired
+    private TaskRepository taskRepository;
 
-    public TaskService(TaskRepository taskRepository, SubjectRepository subjectRepository,
-                       UserRepository userRepository, TagRepository tagRepository,
-                       EmailService emailService) {
-        this.taskRepository = taskRepository;
-        this.subjectRepository = subjectRepository;
-        this.userRepository = userRepository;
-        this.tagRepository = tagRepository;
-        this.emailService = emailService;
-    }
+    @Autowired
+    private SubjectRepository subjectRepository;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private TagRepository tagRepository;
+
+    @Autowired
+    private EmailService emailService;
 
     public Page<TaskResponseDto> getTasksForUser(UUID userId, UUID subjectId, String search, Pageable pageable) {
         Page<Task> tasks;
@@ -67,13 +66,13 @@ public class TaskService {
         Subject subject = subjectRepository.findByIdAndUserId(dto.getSubjectId(), userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Subject not found"));
 
-        Task task = new Task()
-                .setTitle(dto.getTitle())
-                .setDescription(dto.getDescription())
-                .setDeadline(dto.getDeadline())
-                .setPriority(dto.getPriority())
-                .setSubject(subject)
-                .setUser(user);
+        Task task = new Task();
+        task.setTitle(dto.getTitle());
+        task.setDescription(dto.getDescription());
+        task.setDeadline(dto.getDeadline());
+        task.setPriority(dto.getPriority());
+        task.setSubject(subject);
+        task.setUser(user);
 
         if (dto.getTagNames() != null && !dto.getTagNames().isEmpty()) {
             task.setTags(resolveTags(dto.getTagNames()));
@@ -133,30 +132,40 @@ public class TaskService {
     private List<Tag> resolveTags(List<String> tagNames) {
         List<Tag> tags = new ArrayList<>();
         for (String name : tagNames) {
-            Tag tag = tagRepository.findByName(name)
-                    .orElseGet(() -> tagRepository.save(new Tag().setName(name)));
+            Tag tag = tagRepository.findByName(name).orElse(null);
+            if (tag == null) {
+                Tag newTag = new Tag();
+                newTag.setName(name);
+                tag = tagRepository.save(newTag);
+            }
             tags.add(tag);
         }
         return tags;
     }
 
     private TaskResponseDto toResponseDto(Task task) {
-        List<TagDto> tagDtos = task.getTags() != null
-                ? task.getTags().stream()
-                .map(tag -> new TagDto().setId(tag.getId()).setName(tag.getName()).setColor(tag.getColor()))
-                .collect(Collectors.toList())
-                : new ArrayList<>();
+        List<TagDto> tagDtos = new ArrayList<>();
+        if (task.getTags() != null) {
+            for (Tag tag : task.getTags()) {
+                TagDto tagDto = new TagDto();
+                tagDto.setId(tag.getId());
+                tagDto.setName(tag.getName());
+                tagDto.setColor(tag.getColor());
+                tagDtos.add(tagDto);
+            }
+        }
 
-        return new TaskResponseDto()
-                .setId(task.getId())
-                .setTitle(task.getTitle())
-                .setDescription(task.getDescription())
-                .setDeadline(task.getDeadline())
-                .setCompleted(task.isCompleted())
-                .setPriority(task.getPriority())
-                .setCreatedAt(task.getCreatedAt())
-                .setSubjectId(task.getSubject().getId())
-                .setSubjectName(task.getSubject().getName())
-                .setTags(tagDtos);
+        TaskResponseDto dto = new TaskResponseDto();
+        dto.setId(task.getId());
+        dto.setTitle(task.getTitle());
+        dto.setDescription(task.getDescription());
+        dto.setDeadline(task.getDeadline());
+        dto.setCompleted(task.isCompleted());
+        dto.setPriority(task.getPriority());
+        dto.setCreatedAt(task.getCreatedAt());
+        dto.setSubjectId(task.getSubject().getId());
+        dto.setSubjectName(task.getSubject().getName());
+        dto.setTags(tagDtos);
+        return dto;
     }
 }

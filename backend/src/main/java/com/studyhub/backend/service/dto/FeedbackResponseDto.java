@@ -13,24 +13,72 @@ public class FeedbackResponseDto {
     private LocalDateTime createdAt;
     private String username;
 
-    public UUID getId() { return id; }
-    public FeedbackResponseDto setId(UUID id) { this.id = id; return this; }
+    public FeedbackResponseDto() {
+    }
 
-    public int getRating() { return rating; }
-    public FeedbackResponseDto setRating(int rating) { this.rating = rating; return this; }
+    public FeedbackResponseDto(UUID id, int rating, String category, boolean anonymous, String message, LocalDateTime createdAt, String username) {
+        this.id = id;
+        this.rating = rating;
+        this.category = category;
+        this.anonymous = anonymous;
+        this.message = message;
+        this.createdAt = createdAt;
+        this.username = username;
+    }
 
-    public String getCategory() { return category; }
-    public FeedbackResponseDto setCategory(String category) { this.category = category; return this; }
+    public UUID getId() {
+        return id;
+    }
 
-    public boolean isAnonymous() { return anonymous; }
-    public FeedbackResponseDto setAnonymous(boolean anonymous) { this.anonymous = anonymous; return this; }
+    public void setId(UUID id) {
+        this.id = id;
+    }
 
-    public String getMessage() { return message; }
-    public FeedbackResponseDto setMessage(String message) { this.message = message; return this; }
+    public int getRating() {
+        return rating;
+    }
 
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public FeedbackResponseDto setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; return this; }
+    public void setRating(int rating) {
+        this.rating = rating;
+    }
 
-    public String getUsername() { return username; }
-    public FeedbackResponseDto setUsername(String username) { this.username = username; return this; }
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public boolean isAnonymous() {
+        return anonymous;
+    }
+
+    public void setAnonymous(boolean anonymous) {
+        this.anonymous = anonymous;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
 }

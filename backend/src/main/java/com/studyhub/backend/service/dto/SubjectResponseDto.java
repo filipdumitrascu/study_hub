@@ -12,57 +12,63 @@ public class SubjectResponseDto {
     private LocalDateTime createdAt;
     private int taskCount;
 
+    public SubjectResponseDto() {
+    }
+
+    public SubjectResponseDto(UUID id, String name, String description, Integer semester, LocalDateTime createdAt, int taskCount) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.semester = semester;
+        this.createdAt = createdAt;
+        this.taskCount = taskCount;
+    }
+
     public UUID getId() {
         return id;
     }
 
-    public SubjectResponseDto setId(UUID id) {
+    public void setId(UUID id) {
         this.id = id;
-        return this;
     }
 
     public String getName() {
         return name;
     }
 
-    public SubjectResponseDto setName(String name) {
+    public void setName(String name) {
         this.name = name;
-        return this;
     }
 
     public String getDescription() {
         return description;
     }
 
-    public SubjectResponseDto setDescription(String description) {
+    public void setDescription(String description) {
         this.description = description;
-        return this;
     }
 
     public Integer getSemester() {
         return semester;
     }
 
-    public SubjectResponseDto setSemester(Integer semester) {
+    public void setSemester(Integer semester) {
         this.semester = semester;
-        return this;
     }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public SubjectResponseDto setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
-        return this;
     }
 
     public int getTaskCount() {
         return taskCount;
     }
 
-    public SubjectResponseDto setTaskCount(int taskCount) {
+    public void setTaskCount(int taskCount) {
         this.taskCount = taskCount;
-        return this;
     }
 }

@@ -8,6 +8,7 @@ import com.studyhub.backend.repository.UserRepository;
 import com.studyhub.backend.service.dto.CreateSubjectDto;
 import com.studyhub.backend.service.dto.SubjectResponseDto;
 import com.studyhub.backend.service.dto.UpdateSubjectDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -18,13 +19,11 @@ import java.util.UUID;
 @Service
 @Transactional
 public class SubjectService {
-    private final SubjectRepository subjectRepository;
-    private final UserRepository userRepository;
+    @Autowired
+    private SubjectRepository subjectRepository;
 
-    public SubjectService(SubjectRepository subjectRepository, UserRepository userRepository) {
-        this.subjectRepository = subjectRepository;
-        this.userRepository = userRepository;
-    }
+    @Autowired
+    private UserRepository userRepository;
 
     public Page<SubjectResponseDto> getSubjectsForUser(UUID userId, String search, Pageable pageable) {
         Page<Subject> subjects;
@@ -46,10 +45,10 @@ public class SubjectService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        Subject subject = new Subject()
-                .setName(dto.getName())
-                .setDescription(dto.getDescription())
-                .setSemester(dto.getSemester());
+        Subject subject = new Subject();
+        subject.setName(dto.getName());
+        subject.setDescription(dto.getDescription());
+        subject.setSemester(dto.getSemester());
 
         subject = subjectRepository.save(subject);
 
@@ -85,17 +84,17 @@ public class SubjectService {
         for (User u : subject.getUsers()) {
             u.getSubjects().remove(subject);
         }
-
         subjectRepository.delete(subject);
     }
 
     private SubjectResponseDto toResponseDto(Subject subject) {
-        return new SubjectResponseDto()
-                .setId(subject.getId())
-                .setName(subject.getName())
-                .setDescription(subject.getDescription())
-                .setSemester(subject.getSemester())
-                .setCreatedAt(subject.getCreatedAt())
-                .setTaskCount(subject.getTasks() != null ? subject.getTasks().size() : 0);
+        SubjectResponseDto dto = new SubjectResponseDto();
+        dto.setId(subject.getId());
+        dto.setName(subject.getName());
+        dto.setDescription(subject.getDescription());
+        dto.setSemester(subject.getSemester());
+        dto.setCreatedAt(subject.getCreatedAt());
+        dto.setTaskCount(subject.getTasks() != null ? subject.getTasks().size() : 0);
+        return dto;
     }
 }

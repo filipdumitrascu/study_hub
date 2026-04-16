@@ -6,6 +6,7 @@ import com.studyhub.backend.repository.UserRepository;
 import com.studyhub.backend.service.UserProfileService;
 import com.studyhub.backend.service.dto.UpdateUserProfileDto;
 import com.studyhub.backend.service.dto.UserProfileDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -21,13 +22,11 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/profile")
 public class UserProfileController implements SecuredRestController {
-    private final UserProfileService userProfileService;
-    private final UserRepository userRepository;
+    @Autowired
+    private UserProfileService userProfileService;
 
-    public UserProfileController(UserProfileService userProfileService, UserRepository userRepository) {
-        this.userProfileService = userProfileService;
-        this.userRepository = userRepository;
-    }
+    @Autowired
+    private UserRepository userRepository;
 
     @GetMapping
     @PreAuthorize("hasAuthority('USER') or hasAuthority('ADMIN')")

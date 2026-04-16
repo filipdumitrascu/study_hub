@@ -1,17 +1,6 @@
 package com.studyhub.backend.entity;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,67 +38,72 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "subject_id", referencedColumnName = "id"))
     private List<Subject> subjects = new ArrayList<>();
 
-    // Getters and Setters (fluent style for chaining)
+    public User() {
+    }
+
+    public User(UUID id, String username, String email, String password, List<Role> roles, UserProfile profile, List<Subject> subjects) {
+        this.id = id;
+        this.username = username;
+        this.email = email;
+        this.password = password;
+        this.roles = roles;
+        this.profile = profile;
+        this.subjects = subjects;
+    }
+
     public UUID getId() {
         return id;
     }
 
-    public User setId(UUID id) {
+    public void setId(UUID id) {
         this.id = id;
-        return this;  // fluent style
     }
 
     public String getUsername() {
         return username;
     }
 
-    public User setUsername(String username) {
+    public void setUsername(String username) {
         this.username = username;
-        return this;
     }
 
     public String getEmail() {
         return email;
     }
 
-    public User setEmail(String email) {
+    public void setEmail(String email) {
         this.email = email;
-        return this;
     }
 
     public String getPassword() {
         return password;
     }
 
-    public User setPassword(String password) {
+    public void setPassword(String password) {
         this.password = password;
-        return this;
     }
 
     public List<Role> getRoles() {
         return roles;
     }
 
-    public User setRoles(List<Role> roles) {
+    public void setRoles(List<Role> roles) {
         this.roles = roles;
-        return this;
     }
 
     public UserProfile getProfile() {
         return profile;
     }
 
-    public User setProfile(UserProfile profile) {
+    public void setProfile(UserProfile profile) {
         this.profile = profile;
-        return this;
     }
 
     public List<Subject> getSubjects() {
         return subjects;
     }
 
-    public User setSubjects(List<Subject> subjects) {
+    public void setSubjects(List<Subject> subjects) {
         this.subjects = subjects;
-        return this;
     }
 }

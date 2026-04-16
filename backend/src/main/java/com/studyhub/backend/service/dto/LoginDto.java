@@ -1,28 +1,31 @@
 package com.studyhub.backend.service.dto;
 
-import org.springframework.stereotype.Component;
-
 // Request DTO = what backend receives
-@Component
 public class LoginDto {
     private String email;
     private String password;
+
+    public LoginDto() {
+    }
+
+    public LoginDto(String email, String password) {
+        this.email = email;
+        this.password = password;
+    }
 
     public String getEmail() {
         return email;
     }
 
-    public LoginDto setEmail(String email) {
+    public void setEmail(String email) {
         this.email = email;
-        return this;
     }
 
     public String getPassword() {
         return password;
     }
 
-    public LoginDto setPassword(String password) {
+    public void setPassword(String password) {
         this.password = password;
-        return this;
     }
 }

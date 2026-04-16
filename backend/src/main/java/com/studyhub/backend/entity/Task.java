@@ -1,17 +1,6 @@
 package com.studyhub.backend.entity;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -58,94 +47,99 @@ public class Task {
             inverseJoinColumns = @JoinColumn(name = "tag_id", referencedColumnName = "id"))
     private List<Tag> tags = new ArrayList<>();
 
-    // Getters and Setters (with fluent style)
+    public Task() {
+    }
+
+    public Task(UUID id, String title, String description, LocalDateTime deadline, boolean completed, int priority, LocalDateTime createdAt, Subject subject, User user, List<Tag> tags) {
+        this.id = id;
+        this.title = title;
+        this.description = description;
+        this.deadline = deadline;
+        this.completed = completed;
+        this.priority = priority;
+        this.createdAt = createdAt;
+        this.subject = subject;
+        this.user = user;
+        this.tags = tags;
+    }
+
     public UUID getId() {
         return id;
     }
 
-    public Task setId(UUID id) {
+    public void setId(UUID id) {
         this.id = id;
-        return this;
     }
 
     public String getTitle() {
         return title;
     }
 
-    public Task setTitle(String title) {
+    public void setTitle(String title) {
         this.title = title;
-        return this;
     }
 
     public String getDescription() {
         return description;
     }
 
-    public Task setDescription(String description) {
+    public void setDescription(String description) {
         this.description = description;
-        return this;
     }
 
     public LocalDateTime getDeadline() {
         return deadline;
     }
 
-    public Task setDeadline(LocalDateTime deadline) {
+    public void setDeadline(LocalDateTime deadline) {
         this.deadline = deadline;
-        return this;
     }
 
     public boolean isCompleted() {
         return completed;
     }
 
-    public Task setCompleted(boolean completed) {
+    public void setCompleted(boolean completed) {
         this.completed = completed;
-        return this;
     }
 
     public int getPriority() {
         return priority;
     }
 
-    public Task setPriority(int priority) {
+    public void setPriority(int priority) {
         this.priority = priority;
-        return this;
     }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public Task setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
-        return this;
     }
 
     public Subject getSubject() {
         return subject;
     }
 
-    public Task setSubject(Subject subject) {
+    public void setSubject(Subject subject) {
         this.subject = subject;
-        return this;
     }
 
     public User getUser() {
         return user;
     }
 
-    public Task setUser(User user) {
+    public void setUser(User user) {
         this.user = user;
-        return this;
     }
 
     public List<Tag> getTags() {
         return tags;
     }
 
-    public Task setTags(List<Tag> tags) {
+    public void setTags(List<Tag> tags) {
         this.tags = tags;
-        return this;
     }
 }

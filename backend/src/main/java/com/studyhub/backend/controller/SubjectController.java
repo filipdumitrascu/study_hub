@@ -7,6 +7,7 @@ import com.studyhub.backend.service.SubjectService;
 import com.studyhub.backend.service.dto.CreateSubjectDto;
 import com.studyhub.backend.service.dto.SubjectResponseDto;
 import com.studyhub.backend.service.dto.UpdateSubjectDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -30,13 +31,11 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/subjects")
 public class SubjectController implements SecuredRestController {
-    private final SubjectService subjectService;
-    private final UserRepository userRepository;
+    @Autowired
+    private SubjectService subjectService;
 
-    public SubjectController(SubjectService subjectService, UserRepository userRepository) {
-        this.subjectService = subjectService;
-        this.userRepository = userRepository;
-    }
+    @Autowired
+    private UserRepository userRepository;
 
     @GetMapping
     @PreAuthorize("hasAuthority('USER') or hasAuthority('ADMIN')")

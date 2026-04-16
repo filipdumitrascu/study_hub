@@ -27,10 +27,13 @@ import java.util.Optional;
 public class AuthService {
     @Autowired
     private PasswordEncoder passwordEncoder;
+
     @Autowired
     private UserRepository userRepository;
+
     @Autowired
     private RoleRepository roleRepository;
+
     @Autowired
     private AuthenticationManager authenticationManager;
 
@@ -38,32 +41,32 @@ public class AuthService {
     private JwtGenerator jwtGenerator;
 
     public void register(RegisterDto registerDto) {
-        if(userRepository.existsUserByEmail(registerDto.getEmail())) {
+        if (userRepository.existsUserByEmail(registerDto.getEmail())) {
             throw new BadRequestException("Email is already used");
         }
 
         List<Role> roleList = new ArrayList<>();
         roleList.add(roleRepository.findRoleByName("USER").get());
 
-        userRepository.save(new User()
-                .setEmail(registerDto.getEmail())
-                .setPassword(passwordEncoder.encode(registerDto.getPassword()))
-                .setUsername(registerDto.getUsername())
-                .setRoles(roleList));
+        User user = new User();
+        user.setEmail(registerDto.getEmail());
+        user.setPassword(passwordEncoder.encode(registerDto.getPassword()));
+        user.setUsername(registerDto.getUsername());
+        user.setRoles(roleList);
+
+        userRepository.save(user);
     }
 
     public String login(LoginDto loginDto) {
         Optional<User> optionalUser = userRepository.findUserByEmail(loginDto.getEmail());
-        if(optionalUser.isEmpty()) {
+        if (optionalUser.isEmpty()) {
             throw new BadRequestException("Wrong credentials");
         }
-
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         loginDto.getEmail(),
                         loginDto.getPassword()));
         SecurityContextHolder.getContext().setAuthentication(authentication);
         return jwtGenerator.generateToken(authentication);
-
     }
 }

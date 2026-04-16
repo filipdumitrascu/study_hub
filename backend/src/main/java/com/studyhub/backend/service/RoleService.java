@@ -9,15 +9,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 @Transactional
 public class RoleService {
+    private static final Logger logger = LoggerFactory.getLogger(RoleService.class);
+
     @Autowired
     private RoleRepository roleRepository;
-
-    private static final Logger logger = LoggerFactory.getLogger(RoleService.class);
 
     public List<String> addRoles(List<String> roleNameList) {
         if (roleNameList.isEmpty()) {
@@ -25,12 +26,15 @@ public class RoleService {
             throw new BadRequestException("Role list shouldn't be empty");
         }
 
-        return roleNameList.stream()
-                .filter(name -> roleRepository.findRoleByName(name).isEmpty())
-                .peek(name -> {
-                    Role role = new Role().setName(name);
-                    roleRepository.save(role);
-                })
-                .toList();
+        List<String> addedNames = new ArrayList<>();
+        for (String name : roleNameList) {
+            if (roleRepository.findRoleByName(name).isEmpty()) {
+                Role role = new Role();
+                role.setName(name);
+                roleRepository.save(role);
+                addedNames.add(name);
+            }
+        }
+        return addedNames;
     }
 }

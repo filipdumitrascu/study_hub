@@ -1,8 +1,5 @@
 package com.studyhub.backend.service.dto;
 
-import java.time.LocalDateTime;
-import java.util.UUID;
-
 // Request DTO = what backend receives
 public class CreateFeedbackDto {
     private int rating;
@@ -10,15 +7,45 @@ public class CreateFeedbackDto {
     private boolean anonymous;
     private String message;
 
-    public int getRating() { return rating; }
-    public CreateFeedbackDto setRating(int rating) { this.rating = rating; return this; }
+    public CreateFeedbackDto() {
+    }
 
-    public String getCategory() { return category; }
-    public CreateFeedbackDto setCategory(String category) { this.category = category; return this; }
+    public CreateFeedbackDto(int rating, String category, boolean anonymous, String message) {
+        this.rating = rating;
+        this.category = category;
+        this.anonymous = anonymous;
+        this.message = message;
+    }
 
-    public boolean isAnonymous() { return anonymous; }
-    public CreateFeedbackDto setAnonymous(boolean anonymous) { this.anonymous = anonymous; return this; }
+    public int getRating() {
+        return rating;
+    }
 
-    public String getMessage() { return message; }
-    public CreateFeedbackDto setMessage(String message) { this.message = message; return this; }
+    public void setRating(int rating) {
+        this.rating = rating;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public boolean isAnonymous() {
+        return anonymous;
+    }
+
+    public void setAnonymous(boolean anonymous) {
+        this.anonymous = anonymous;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
 }

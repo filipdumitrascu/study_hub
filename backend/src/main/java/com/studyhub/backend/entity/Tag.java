@@ -1,13 +1,6 @@
 package com.studyhub.backend.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,40 +23,45 @@ public class Tag {
     @ManyToMany(mappedBy = "tags", fetch = FetchType.LAZY)
     private List<Task> tasks = new ArrayList<>();
 
-    // Getters and Setters (with fluent style)
+    public Tag() {
+    }
+
+    public Tag(UUID id, String name, String color, List<Task> tasks) {
+        this.id = id;
+        this.name = name;
+        this.color = color;
+        this.tasks = tasks;
+    }
+
     public UUID getId() {
         return id;
     }
 
-    public Tag setId(UUID id) {
+    public void setId(UUID id) {
         this.id = id;
-        return this;
     }
 
     public String getName() {
         return name;
     }
 
-    public Tag setName(String name) {
+    public void setName(String name) {
         this.name = name;
-        return this;
     }
 
     public String getColor() {
         return color;
     }
 
-    public Tag setColor(String color) {
+    public void setColor(String color) {
         this.color = color;
-        return this;
     }
 
     public List<Task> getTasks() {
         return tasks;
     }
 
-    public Tag setTasks(List<Task> tasks) {
+    public void setTasks(List<Task> tasks) {
         this.tasks = tasks;
-        return this;
     }
 }

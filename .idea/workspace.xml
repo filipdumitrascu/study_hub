@@ -4,21 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="97b00d67-8909-4365-bea6-c67c9e1f4790" name="Changes" comment="Readme">
+    <list default="true" id="97b00d67-8909-4365-bea6-c67c9e1f4790" name="Changes" comment="Better comments">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/AuthServerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/AuthServerApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/ApplicationInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/ApplicationInitializer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/AsyncConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/AsyncConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/OpenApiConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/OpenApiConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/CorsFilterConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/CorsFilterConfiguration.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/CustomUserDetailsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/CustomUserDetailsService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/JwtAuthEntryPoint.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/JwtAuthEntryPoint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/JwtAuthenticationFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/JwtAuthenticationFilter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/JwtGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/JwtGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/SecurityConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/config/security/SecurityConfiguration.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/AuthController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/FeedbackController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/FeedbackController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/RoleController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/RoleController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/SubjectController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/SubjectController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/TagController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/TagController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/TaskController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/controller/TaskController.java" afterDir="false" />
@@ -30,13 +20,6 @@
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/entity/Task.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/entity/Task.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/entity/User.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/entity/UserProfile.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/entity/UserProfile.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/FeedbackRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/FeedbackRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/RoleRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/RoleRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/SubjectRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/SubjectRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/TagRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/TagRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/TaskRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/TaskRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/UserProfileRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/UserProfileRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/repository/UserRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/AuthService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/EmailService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/FeedbackService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/FeedbackService.java" afterDir="false" />
@@ -59,9 +42,6 @@
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/dto/UpdateTaskDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/dto/UpdateTaskDto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/dto/UpdateUserProfileDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/dto/UpdateUserProfileDto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/dto/UserProfileDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/studyhub/backend/service/dto/UserProfileDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/assets/lang/en/globals.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/presentation/assets/lang/en/globals.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/assets/lang/ro/globals.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/presentation/assets/lang/ro/globals.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/presentation/components/forms/Register/RegisterForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/presentation/components/forms/Register/RegisterForm.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,7 +81,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/filipinezul/1acs/an4/tw/study_hub",
+    "last_opened_file_path": "/home/filipinezul/1acs/an4/sem2/tw/study_hub",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -118,17 +98,6 @@
     </key>
   </component>
   <component name="RunManager">
-    <configuration default="true" type="JetRunConfigurationType">
-      <module name="study_hub" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="study_hub" />
-      <option name="filePath" />
-      <method v="2" />
-    </configuration>
     <configuration default="true" type="PythonConfigurationType" factoryName="Python">
       <module name="study_hub" />
       <option name="ENV_FILES" value="" />
@@ -196,7 +165,10 @@
       <workItem from="1774955932449" duration="5000" />
       <workItem from="1775295576920" duration="337000" />
       <workItem from="1775320640902" duration="14678000" />
-      <workItem from="1775400335194" duration="6992000" />
+      <workItem from="1775400335194" duration="7557000" />
+      <workItem from="1775470679076" duration="77000" />
+      <workItem from="1775485049525" duration="3098000" />
+      <workItem from="1776357219883" duration="3042000" />
     </task>
     <task id="LOCAL-00001" summary="Entities">
       <option name="closed" value="true" />
@@ -286,7 +258,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774470104039</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="Better comments">
+      <option name="closed" value="true" />
+      <created>1775407844923</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1775407844924</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -308,6 +288,7 @@
     <MESSAGE value="Frontend done" />
     <MESSAGE value="Containers" />
     <MESSAGE value="Readme" />
-    <option name="LAST_COMMIT_MESSAGE" value="Readme" />
+    <MESSAGE value="Better comments" />
+    <option name="LAST_COMMIT_MESSAGE" value="Better comments" />
   </component>
 </project>

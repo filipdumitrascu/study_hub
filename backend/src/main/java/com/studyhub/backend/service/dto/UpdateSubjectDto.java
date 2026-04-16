@@ -6,30 +6,36 @@ public class UpdateSubjectDto {
     private String description;
     private Integer semester;
 
+    public UpdateSubjectDto() {
+    }
+
+    public UpdateSubjectDto(String name, String description, Integer semester) {
+        this.name = name;
+        this.description = description;
+        this.semester = semester;
+    }
+
     public String getName() {
         return name;
     }
 
-    public UpdateSubjectDto setName(String name) {
+    public void setName(String name) {
         this.name = name;
-        return this;
     }
 
     public String getDescription() {
         return description;
     }
 
-    public UpdateSubjectDto setDescription(String description) {
+    public void setDescription(String description) {
         this.description = description;
-        return this;
     }
 
     public Integer getSemester() {
         return semester;
     }
 
-    public UpdateSubjectDto setSemester(Integer semester) {
+    public void setSemester(Integer semester) {
         this.semester = semester;
-        return this;
     }
 }

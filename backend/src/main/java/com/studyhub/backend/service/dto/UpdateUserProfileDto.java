@@ -7,15 +7,45 @@ public class UpdateUserProfileDto {
     private String university;
     private Integer year;
 
-    public String getBio() { return bio; }
-    public UpdateUserProfileDto setBio(String bio) { this.bio = bio; return this; }
+    public UpdateUserProfileDto() {
+    }
 
-    public String getAvatarUrl() { return avatarUrl; }
-    public UpdateUserProfileDto setAvatarUrl(String avatarUrl) { this.avatarUrl = avatarUrl; return this; }
+    public UpdateUserProfileDto(String bio, String avatarUrl, String university, Integer year) {
+        this.bio = bio;
+        this.avatarUrl = avatarUrl;
+        this.university = university;
+        this.year = year;
+    }
 
-    public String getUniversity() { return university; }
-    public UpdateUserProfileDto setUniversity(String university) { this.university = university; return this; }
+    public String getBio() {
+        return bio;
+    }
 
-    public Integer getYear() { return year; }
-    public UpdateUserProfileDto setYear(Integer year) { this.year = year; return this; }
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
+    }
+
+    public String getUniversity() {
+        return university;
+    }
+
+    public void setUniversity(String university) {
+        this.university = university;
+    }
+
+    public Integer getYear() {
+        return year;
+    }
+
+    public void setYear(Integer year) {
+        this.year = year;
+    }
 }

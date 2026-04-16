@@ -13,21 +13,63 @@ public class CreateTaskDto {
     private UUID subjectId;
     private List<String> tagNames;
 
-    public String getTitle() { return title; }
-    public CreateTaskDto setTitle(String title) { this.title = title; return this; }
+    public CreateTaskDto() {
+    }
 
-    public String getDescription() { return description; }
-    public CreateTaskDto setDescription(String description) { this.description = description; return this; }
+    public CreateTaskDto(String title, String description, LocalDateTime deadline, int priority, UUID subjectId, List<String> tagNames) {
+        this.title = title;
+        this.description = description;
+        this.deadline = deadline;
+        this.priority = priority;
+        this.subjectId = subjectId;
+        this.tagNames = tagNames;
+    }
 
-    public LocalDateTime getDeadline() { return deadline; }
-    public CreateTaskDto setDeadline(LocalDateTime deadline) { this.deadline = deadline; return this; }
+    public String getTitle() {
+        return title;
+    }
 
-    public int getPriority() { return priority; }
-    public CreateTaskDto setPriority(int priority) { this.priority = priority; return this; }
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-    public UUID getSubjectId() { return subjectId; }
-    public CreateTaskDto setSubjectId(UUID subjectId) { this.subjectId = subjectId; return this; }
+    public String getDescription() {
+        return description;
+    }
 
-    public List<String> getTagNames() { return tagNames; }
-    public CreateTaskDto setTagNames(List<String> tagNames) { this.tagNames = tagNames; return this; }
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public LocalDateTime getDeadline() {
+        return deadline;
+    }
+
+    public void setDeadline(LocalDateTime deadline) {
+        this.deadline = deadline;
+    }
+
+    public int getPriority() {
+        return priority;
+    }
+
+    public void setPriority(int priority) {
+        this.priority = priority;
+    }
+
+    public UUID getSubjectId() {
+        return subjectId;
+    }
+
+    public void setSubjectId(UUID subjectId) {
+        this.subjectId = subjectId;
+    }
+
+    public List<String> getTagNames() {
+        return tagNames;
+    }
+
+    public void setTagNames(List<String> tagNames) {
+        this.tagNames = tagNames;
+    }
 }

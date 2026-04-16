@@ -4,6 +4,7 @@ import com.studyhub.backend.entity.Role;
 import com.studyhub.backend.entity.User;
 import com.studyhub.backend.repository.RoleRepository;
 import com.studyhub.backend.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -16,40 +17,41 @@ import java.util.Optional;
 // Creates the admin
 @Component
 public class ApplicationInitializer implements CommandLineRunner {
-    private final PasswordEncoder passwordEncoder;
-    private final UserRepository userRepository;
-    private final RoleRepository roleRepository;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private RoleRepository roleRepository;
 
     @Value("${admin.username}")
     private String adminUsername;
+
     @Value("${admin.password}")
     private String adminPassword;
+
     @Value("${admin.email}")
     private String adminEmail;
-
-    public ApplicationInitializer(PasswordEncoder passwordEncoder, UserRepository userRepository, RoleRepository roleRepository) {
-        this.passwordEncoder = passwordEncoder;
-        this.userRepository = userRepository;
-        this.roleRepository = roleRepository;
-    }
 
     @Override
     public void run(String... args) throws Exception {
         Optional<User> admin = userRepository.findUserByEmail(adminEmail);
         if (admin.isEmpty()) {
             List<Role> roleList = new ArrayList<>();
-
             Optional<Role> adminRole = roleRepository.findRoleByName("ADMIN");
             if (adminRole.isEmpty()) {
                 throw new RuntimeException("Admin role not found in the database!");
             }
-
             roleList.add(adminRole.get());
-            User initAdmin = new User()
-                    .setUsername(adminUsername)
-                    .setEmail(adminEmail)
-                    .setPassword(passwordEncoder.encode(adminPassword))
-                    .setRoles(roleList);
+
+            User initAdmin = new User();
+            initAdmin.setUsername(adminUsername);
+            initAdmin.setEmail(adminEmail);
+            initAdmin.setPassword(passwordEncoder.encode(adminPassword));
+            initAdmin.setRoles(roleList);
+
             userRepository.save(initAdmin);
         }
     }

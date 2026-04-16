@@ -12,21 +12,63 @@ public class UpdateTaskDto {
     private Integer priority;
     private List<String> tagNames;
 
-    public String getTitle() { return title; }
-    public UpdateTaskDto setTitle(String title) { this.title = title; return this; }
+    public UpdateTaskDto() {
+    }
 
-    public String getDescription() { return description; }
-    public UpdateTaskDto setDescription(String description) { this.description = description; return this; }
+    public UpdateTaskDto(String title, String description, LocalDateTime deadline, Boolean completed, Integer priority, List<String> tagNames) {
+        this.title = title;
+        this.description = description;
+        this.deadline = deadline;
+        this.completed = completed;
+        this.priority = priority;
+        this.tagNames = tagNames;
+    }
 
-    public LocalDateTime getDeadline() { return deadline; }
-    public UpdateTaskDto setDeadline(LocalDateTime deadline) { this.deadline = deadline; return this; }
+    public String getTitle() {
+        return title;
+    }
 
-    public Boolean getCompleted() { return completed; }
-    public UpdateTaskDto setCompleted(Boolean completed) { this.completed = completed; return this; }
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-    public Integer getPriority() { return priority; }
-    public UpdateTaskDto setPriority(Integer priority) { this.priority = priority; return this; }
+    public String getDescription() {
+        return description;
+    }
 
-    public List<String> getTagNames() { return tagNames; }
-    public UpdateTaskDto setTagNames(List<String> tagNames) { this.tagNames = tagNames; return this; }
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public LocalDateTime getDeadline() {
+        return deadline;
+    }
+
+    public void setDeadline(LocalDateTime deadline) {
+        this.deadline = deadline;
+    }
+
+    public Boolean getCompleted() {
+        return completed;
+    }
+
+    public void setCompleted(Boolean completed) {
+        this.completed = completed;
+    }
+
+    public Integer getPriority() {
+        return priority;
+    }
+
+    public void setPriority(Integer priority) {
+        this.priority = priority;
+    }
+
+    public List<String> getTagNames() {
+        return tagNames;
+    }
+
+    public void setTagNames(List<String> tagNames) {
+        this.tagNames = tagNames;
+    }
 }

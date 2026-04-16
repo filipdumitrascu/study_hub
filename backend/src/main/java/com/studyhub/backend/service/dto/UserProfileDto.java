@@ -12,24 +12,72 @@ public class UserProfileDto {
     private String username;
     private String email;
 
-    public UUID getId() { return id; }
-    public UserProfileDto setId(UUID id) { this.id = id; return this; }
+    public UserProfileDto() {
+    }
 
-    public String getBio() { return bio; }
-    public UserProfileDto setBio(String bio) { this.bio = bio; return this; }
+    public UserProfileDto(UUID id, String bio, String avatarUrl, String university, Integer year, String username, String email) {
+        this.id = id;
+        this.bio = bio;
+        this.avatarUrl = avatarUrl;
+        this.university = university;
+        this.year = year;
+        this.username = username;
+        this.email = email;
+    }
 
-    public String getAvatarUrl() { return avatarUrl; }
-    public UserProfileDto setAvatarUrl(String avatarUrl) { this.avatarUrl = avatarUrl; return this; }
+    public UUID getId() {
+        return id;
+    }
 
-    public String getUniversity() { return university; }
-    public UserProfileDto setUniversity(String university) { this.university = university; return this; }
+    public void setId(UUID id) {
+        this.id = id;
+    }
 
-    public Integer getYear() { return year; }
-    public UserProfileDto setYear(Integer year) { this.year = year; return this; }
+    public String getBio() {
+        return bio;
+    }
 
-    public String getUsername() { return username; }
-    public UserProfileDto setUsername(String username) { this.username = username; return this; }
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
 
-    public String getEmail() { return email; }
-    public UserProfileDto setEmail(String email) { this.email = email; return this; }
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
+    }
+
+    public String getUniversity() {
+        return university;
+    }
+
+    public void setUniversity(String university) {
+        this.university = university;
+    }
+
+    public Integer getYear() {
+        return year;
+    }
+
+    public void setYear(Integer year) {
+        this.year = year;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
 }

@@ -6,6 +6,7 @@ import com.studyhub.backend.repository.UserRepository;
 import com.studyhub.backend.service.FeedbackService;
 import com.studyhub.backend.service.dto.CreateFeedbackDto;
 import com.studyhub.backend.service.dto.FeedbackResponseDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -26,13 +27,11 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/feedback")
 public class FeedbackController implements SecuredRestController {
-    private final FeedbackService feedbackService;
-    private final UserRepository userRepository;
+    @Autowired
+    private FeedbackService feedbackService;
 
-    public FeedbackController(FeedbackService feedbackService, UserRepository userRepository) {
-        this.feedbackService = feedbackService;
-        this.userRepository = userRepository;
-    }
+    @Autowired
+    private UserRepository userRepository;
 
     @PostMapping
     @PreAuthorize("hasAuthority('USER') or hasAuthority('ADMIN')")
@@ -46,7 +45,6 @@ public class FeedbackController implements SecuredRestController {
     public ResponseEntity<Page<FeedbackResponseDto>> getAllFeedback(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-
         Pageable pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
         return ResponseEntity.ok(feedbackService.getAllFeedback(pageable));
     }

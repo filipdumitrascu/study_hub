@@ -1,14 +1,6 @@
 package com.studyhub.backend.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -40,67 +32,72 @@ public class Feedback {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    // Getters and Setters (with fluent style)
+    public Feedback() {
+    }
+
+    public Feedback(UUID id, int rating, String category, boolean anonymous, String message, LocalDateTime createdAt, User user) {
+        this.id = id;
+        this.rating = rating;
+        this.category = category;
+        this.anonymous = anonymous;
+        this.message = message;
+        this.createdAt = createdAt;
+        this.user = user;
+    }
+
     public UUID getId() {
         return id;
     }
 
-    public Feedback setId(UUID id) {
+    public void setId(UUID id) {
         this.id = id;
-        return this;
     }
 
     public int getRating() {
         return rating;
     }
 
-    public Feedback setRating(int rating) {
+    public void setRating(int rating) {
         this.rating = rating;
-        return this;
     }
 
     public String getCategory() {
         return category;
     }
 
-    public Feedback setCategory(String category) {
+    public void setCategory(String category) {
         this.category = category;
-        return this;
     }
 
     public boolean isAnonymous() {
         return anonymous;
     }
 
-    public Feedback setAnonymous(boolean anonymous) {
+    public void setAnonymous(boolean anonymous) {
         this.anonymous = anonymous;
-        return this;
     }
 
     public String getMessage() {
         return message;
     }
 
-    public Feedback setMessage(String message) {
+    public void setMessage(String message) {
         this.message = message;
-        return this;
     }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public Feedback setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
-        return this;
     }
 
     public User getUser() {
         return user;
     }
 
-    public Feedback setUser(User user) {
+    public void setUser(User user) {
         this.user = user;
-        return this;
     }
 }

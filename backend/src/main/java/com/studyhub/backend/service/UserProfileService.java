@@ -7,6 +7,7 @@ import com.studyhub.backend.repository.UserProfileRepository;
 import com.studyhub.backend.repository.UserRepository;
 import com.studyhub.backend.service.dto.UpdateUserProfileDto;
 import com.studyhub.backend.service.dto.UserProfileDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,33 +16,30 @@ import java.util.UUID;
 @Service
 @Transactional
 public class UserProfileService {
-    private final UserProfileRepository userProfileRepository;
-    private final UserRepository userRepository;
 
-    public UserProfileService(UserProfileRepository userProfileRepository, UserRepository userRepository) {
-        this.userProfileRepository = userProfileRepository;
-        this.userRepository = userRepository;
-    }
+    @Autowired
+    private UserProfileRepository userProfileRepository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     public UserProfileDto getProfile(UUID userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        UserProfile profile = userProfileRepository.findByUserId(userId)
-                .orElse(null);
+        UserProfile profile = userProfileRepository.findByUserId(userId).orElse(null);
 
-        UserProfileDto dto = new UserProfileDto()
-                .setUsername(user.getUsername())
-                .setEmail(user.getEmail());
+        UserProfileDto dto = new UserProfileDto();
+        dto.setUsername(user.getUsername());
+        dto.setEmail(user.getEmail());
 
         if (profile != null) {
-            dto.setId(profile.getId())
-                    .setBio(profile.getBio())
-                    .setAvatarUrl(profile.getAvatarUrl())
-                    .setUniversity(profile.getUniversity())
-                    .setYear(profile.getYear());
+            dto.setId(profile.getId());
+            dto.setBio(profile.getBio());
+            dto.setAvatarUrl(profile.getAvatarUrl());
+            dto.setUniversity(profile.getUniversity());
+            dto.setYear(profile.getYear());
         }
-
         return dto;
     }
 
@@ -49,38 +47,35 @@ public class UserProfileService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        UserProfile profile = userProfileRepository.findByUserId(userId)
-                .orElseGet(() -> {
-                    UserProfile newProfile = new UserProfile();
-                    newProfile.setUser(user);
-                    return newProfile;
-                });
+        UserProfile profile = userProfileRepository.findByUserId(userId).orElse(null);
+        if (profile == null) {
+            profile = new UserProfile();
+            profile.setUser(user);
+        }
 
         if (dto.getBio() != null) {
             profile.setBio(dto.getBio());
         }
-
         if (dto.getAvatarUrl() != null) {
             profile.setAvatarUrl(dto.getAvatarUrl());
         }
-
         if (dto.getUniversity() != null) {
             profile.setUniversity(dto.getUniversity());
         }
-
         if (dto.getYear() != null) {
             profile.setYear(dto.getYear());
         }
 
         profile = userProfileRepository.save(profile);
 
-        return new UserProfileDto()
-                .setId(profile.getId())
-                .setBio(profile.getBio())
-                .setAvatarUrl(profile.getAvatarUrl())
-                .setUniversity(profile.getUniversity())
-                .setYear(profile.getYear())
-                .setUsername(user.getUsername())
-                .setEmail(user.getEmail());
+        UserProfileDto response = new UserProfileDto();
+        response.setId(profile.getId());
+        response.setBio(profile.getBio());
+        response.setAvatarUrl(profile.getAvatarUrl());
+        response.setUniversity(profile.getUniversity());
+        response.setYear(profile.getYear());
+        response.setUsername(user.getUsername());
+        response.setEmail(user.getEmail());
+        return response;
     }
 }

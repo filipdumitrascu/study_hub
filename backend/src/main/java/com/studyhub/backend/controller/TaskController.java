@@ -7,6 +7,7 @@ import com.studyhub.backend.service.TaskService;
 import com.studyhub.backend.service.dto.CreateTaskDto;
 import com.studyhub.backend.service.dto.TaskResponseDto;
 import com.studyhub.backend.service.dto.UpdateTaskDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -30,13 +31,11 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/tasks")
 public class TaskController implements SecuredRestController {
-    private final TaskService taskService;
-    private final UserRepository userRepository;
+    @Autowired
+    private TaskService taskService;
 
-    public TaskController(TaskService taskService, UserRepository userRepository) {
-        this.taskService = taskService;
-        this.userRepository = userRepository;
-    }
+    @Autowired
+    private UserRepository userRepository;
 
     @GetMapping
     @PreAuthorize("hasAuthority('USER') or hasAuthority('ADMIN')")

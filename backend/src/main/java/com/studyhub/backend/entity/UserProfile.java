@@ -1,14 +1,6 @@
 package com.studyhub.backend.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.util.UUID;
 
@@ -36,58 +28,63 @@ public class UserProfile {
     @JoinColumn(name = "user_id", referencedColumnName = "id", nullable = false, unique = true)
     private User user;
 
-    // Getters and Setters (with fluent style)
+    public UserProfile() {
+    }
+
+    public UserProfile(UUID id, String bio, String avatarUrl, String university, Integer year, User user) {
+        this.id = id;
+        this.bio = bio;
+        this.avatarUrl = avatarUrl;
+        this.university = university;
+        this.year = year;
+        this.user = user;
+    }
+
     public UUID getId() {
         return id;
     }
 
-    public UserProfile setId(UUID id) {
+    public void setId(UUID id) {
         this.id = id;
-        return this;
     }
 
     public String getBio() {
         return bio;
     }
 
-    public UserProfile setBio(String bio) {
+    public void setBio(String bio) {
         this.bio = bio;
-        return this;
     }
 
     public String getAvatarUrl() {
         return avatarUrl;
     }
 
-    public UserProfile setAvatarUrl(String avatarUrl) {
+    public void setAvatarUrl(String avatarUrl) {
         this.avatarUrl = avatarUrl;
-        return this;
     }
 
     public String getUniversity() {
         return university;
     }
 
-    public UserProfile setUniversity(String university) {
+    public void setUniversity(String university) {
         this.university = university;
-        return this;
     }
 
     public Integer getYear() {
         return year;
     }
 
-    public UserProfile setYear(Integer year) {
+    public void setYear(Integer year) {
         this.year = year;
-        return this;
     }
 
     public User getUser() {
         return user;
     }
 
-    public UserProfile setUser(User user) {
+    public void setUser(User user) {
         this.user = user;
-        return this;
     }
 }

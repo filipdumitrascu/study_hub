@@ -2,6 +2,7 @@ package com.studyhub.backend.controller;
 
 import com.studyhub.backend.service.TagService;
 import com.studyhub.backend.service.dto.TagDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -19,11 +20,8 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/tags")
 public class TagController implements SecuredRestController {
-    private final TagService tagService;
-
-    public TagController(TagService tagService) {
-        this.tagService = tagService;
-    }
+    @Autowired
+    private TagService tagService;
 
     @GetMapping
     @PreAuthorize("hasAuthority('USER') or hasAuthority('ADMIN')")
