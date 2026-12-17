@@ -5,6 +5,8 @@ subjects, manage tasks, and monitor progress.
 
 ### Contributor: Dumitrașcu Filip-Teodor
 
+![StudyHub dashboard](docs/screenshots/dashboard.png)
+
 ## Tech Stack
 
 | Layer | Technology |
